@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/messageContainer"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="12dp"
+    android:paddingEnd="12dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp"
+    android:orientation="horizontal"
+    android:gravity="bottom">
+
+    <!-- Bot Avatar (hidden for user messages via code) -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/botAvatarCard"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        app:cardCornerRadius="14dp"
+        app:cardElevation="0dp"
+        android:layout_marginEnd="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_header"
+            android:gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🤖"
+                android:textSize="13sp"/>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Bubble + Image + Link + Timestamp -->
+    <LinearLayout
+        android:id="@+id/bubbleWrapper"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:maxWidth="260dp">
+
+        <!-- Text bubble -->
+        <TextView
+            android:id="@+id/tvMessage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:textSize="14sp"
+            android:lineSpacingMultiplier="1.4"
+            android:letterSpacing="0.01"/>
+
+        <!-- Medicine image shown BELOW the text bubble (hidden by default) -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/imageCard"
+            android:layout_width="220dp"
+            android:layout_height="160dp"
+            android:layout_marginTop="6dp"
+            android:visibility="gone"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="2dp">
+
+            <ImageView
+                android:id="@+id/ivMedicine"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:contentDescription="Medicine image"/>
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- Clickable "View full image" link shown below the image (hidden by default) -->
+        <TextView
+            android:id="@+id/tvImageLink"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🔗 View full image"
+            android:textSize="11sp"
+            android:textColor="#4A90D9"
+            android:paddingTop="4dp"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:visibility="gone"/>
+
+        <!-- Timestamp -->
+        <TextView
+            android:id="@+id/tvTimestamp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="10sp"
+            android:paddingTop="3dp"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:alpha="0.6"/>
+
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,449 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F6F9">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:paddingBottom="32dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="52dp"
+            android:paddingBottom="24dp">
+
+            <!-- ═══════════════════════════════════════ -->
+            <!--   1. MINIMAL HEADER                     -->
+            <!-- ═══════════════════════════════════════ -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginBottom="24dp">
+
+                <!-- Left: App icon + name -->
+                <LinearLayout
+                    android:id="@+id/headerLeft"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_alignParentStart="true">
+
+                    <FrameLayout
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_app_icon">
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_ambulance_detect"
+                            android:contentDescription="AmbuAlert icon" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:text="AmbuAlert"
+                        android:textColor="#1A237E"
+                        android:textSize="20sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:textStyle="bold"
+                        android:letterSpacing="-0.01" />
+                </LinearLayout>
+
+                <!-- Right: LIVE pill -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:background="@drawable/bg_live_pill">
+
+                    <!-- Pulsing green dot -->
+                    <View
+                        android:id="@+id/liveDot"
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_live_dot" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="LIVE"
+                        android:textColor="#1B5E20"
+                        android:textSize="12sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.1"
+                        android:contentDescription="Detection is live and active" />
+                </LinearLayout>
+            </RelativeLayout>
+
+            <!-- ═══════════════════════════════════════ -->
+            <!--   2. MAIN LISTENING CARD                -->
+            <!-- ═══════════════════════════════════════ -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/mainListeningCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="@android:color/transparent"
+                app:cardCornerRadius="28dp"
+                app:cardElevation="4dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:background="@drawable/bg_main_card"
+                    android:paddingTop="36dp"
+                    android:paddingBottom="28dp"
+                    android:paddingStart="24dp"
+                    android:paddingEnd="24dp">
+
+                    <!-- Pulse ripple layers + speaker icon -->
+                    <FrameLayout
+                        android:layout_width="120dp"
+                        android:layout_height="120dp"
+                        android:layout_marginBottom="24dp">
+
+                        <!-- Outer pulse ring 1 -->
+                        <View
+                            android:id="@+id/pulseRing1"
+                            android:layout_width="120dp"
+                            android:layout_height="120dp"
+                            android:layout_gravity="center"
+                            android:alpha="0.4"
+                            android:background="@drawable/bg_pulse_ring" />
+
+                        <!-- Outer pulse ring 2 (delayed) -->
+                        <View
+                            android:id="@+id/pulseRing2"
+                            android:layout_width="96dp"
+                            android:layout_height="96dp"
+                            android:layout_gravity="center"
+                            android:alpha="0.5"
+                            android:background="@drawable/bg_pulse_ring" />
+
+                        <!-- Inner circle with speaker icon -->
+                        <FrameLayout
+                            android:layout_width="72dp"
+                            android:layout_height="72dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_speaker_circle">
+
+                            <ImageView
+                                android:id="@+id/ivSpeaker"
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_speaker_wave"
+                                android:contentDescription="Listening for ambulance sounds"
+                                app:tint="#2E7D32" />
+                        </FrameLayout>
+                    </FrameLayout>
+
+                    <!-- Title -->
+                    <TextView
+                        android:id="@+id/tvStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Listening for Ambulance Sound"
+                        android:textColor="#1B5E20"
+                        android:textSize="20sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:textStyle="bold"
+                        android:gravity="center"
+                        android:letterSpacing="-0.01" />
+
+                    <!-- Subtitle -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginBottom="24dp"
+                        android:text="Detection is active — Stay alert"
+                        android:textColor="#388E3C"
+                        android:textSize="14sp"
+                        android:fontFamily="sans-serif"
+                        android:gravity="center" />
+
+                    <!-- Animated waveform bars -->
+                    <LinearLayout
+                        android:id="@+id/waveformContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:layout_marginBottom="10dp">
+
+                        <View android:id="@+id/bar1"  android:layout_width="5dp" android:layout_height="16dp" android:layout_marginEnd="3dp" android:background="@drawable/bg_wave_bar" />
+                        <View android:id="@+id/bar2"  android:layout_width="5dp" android:layout_height="28dp" android:layout_marginEnd="3dp" android:background="@drawable/bg_wave_bar" />
+                        <View android:id="@+id/bar3"  android:layout_width="5dp" android:layout_height="40dp" android:layout_marginEnd="3dp" android:background="@drawable/bg_wave_bar" />
+                        <View android:id="@+id/bar4"  android:layout_width="5dp" android:layout_height="48dp" android:layout_marginEnd="3dp" android:background="@drawable/bg_wave_bar" />
+                        <View android:id="@+id/bar5"  android:layout_width="5dp" android:layout_height="36dp" android:layout_marginEnd="3dp" android:background="@drawable/bg_wave_bar" />
+                        <View android:id="@+id/bar6"  android:layout_width="5dp" android:layout_height="20dp" android:layout_marginEnd="3dp" android:background="@drawable/bg_wave_bar" />
+                        <View android:id="@+id/bar7"  android:layout_width="5dp" android:layout_height="44dp" android:layout_marginEnd="3dp" android:background="@drawable/bg_wave_bar" />
+                        <View android:id="@+id/bar8"  android:layout_width="5dp" android:layout_height="32dp" android:layout_marginEnd="3dp" android:background="@drawable/bg_wave_bar" />
+                        <View android:id="@+id/bar9"  android:layout_width="5dp" android:layout_height="48dp" android:layout_marginEnd="3dp" android:background="@drawable/bg_wave_bar" />
+                        <View android:id="@+id/bar10" android:layout_width="5dp" android:layout_height="24dp" android:layout_marginEnd="3dp" android:background="@drawable/bg_wave_bar" />
+                        <View android:id="@+id/bar11" android:layout_width="5dp" android:layout_height="36dp" android:layout_marginEnd="3dp" android:background="@drawable/bg_wave_bar" />
+                        <View android:id="@+id/bar12" android:layout_width="5dp" android:layout_height="16dp" android:background="@drawable/bg_wave_bar" />
+                    </LinearLayout>
+
+                    <!-- Frequency label -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="FREQUENCY ANALYSIS"
+                        android:textColor="#81C784"
+                        android:textSize="11sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:letterSpacing="0.18" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ═══════════════════════════════════════ -->
+            <!--   3. STATS ROW                          -->
+            <!-- ═══════════════════════════════════════ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="20dp">
+
+                <!-- Stat Card 1: Ambient Level -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="8dp"
+                    app:cardBackgroundColor="#E8F5E9"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="2dp"
+                    app:strokeWidth="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="18dp">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_marginBottom="8dp"
+                            android:src="@drawable/ic_sound_meter"
+                            android:contentDescription="Sound level icon"
+                            app:tint="#388E3C" />
+
+                        <TextView
+                            android:id="@+id/tvAmbientLevel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="98 dB"
+                            android:textColor="#1B5E20"
+                            android:textSize="26sp"
+                            android:fontFamily="sans-serif-medium"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Ambient Level"
+                            android:textColor="#66BB6A"
+                            android:textSize="13sp"
+                            android:fontFamily="sans-serif" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Stat Card 2: Session Duration -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    app:cardBackgroundColor="#E8F5E9"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="2dp"
+                    app:strokeWidth="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="18dp">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_marginBottom="8dp"
+                            android:src="@drawable/ic_timer"
+                            android:contentDescription="Session timer icon"
+                            app:tint="#388E3C" />
+
+                        <TextView
+                            android:id="@+id/tvSessionDuration"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0:00"
+                            android:textColor="#1B5E20"
+                            android:textSize="26sp"
+                            android:fontFamily="sans-serif-medium"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Session Duration"
+                            android:textColor="#66BB6A"
+                            android:textSize="13sp"
+                            android:fontFamily="sans-serif" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <!-- ═══════════════════════════════════════ -->
+            <!--   4. STOP DETECTION BUTTON              -->
+            <!-- ═══════════════════════════════════════ -->
+            <Button
+                android:id="@+id/btnStop"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginBottom="24dp"
+                android:text="STOP DETECTION"
+                android:textColor="@android:color/white"
+                android:textSize="16sp"
+                android:fontFamily="sans-serif-medium"
+                android:textStyle="bold"
+                android:letterSpacing="0.06"
+                android:background="@drawable/bg_stop_button"
+                android:stateListAnimator="@null"
+                android:elevation="6dp" />
+
+            <!-- ═══════════════════════════════════════ -->
+            <!--   5. BOTTOM QUICK ACTIONS               -->
+            <!-- ═══════════════════════════════════════ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center">
+
+                <!-- Settings -->
+                <LinearLayout
+                    android:id="@+id/btnSettings"
+                    android:layout_width="0dp"
+                    android:layout_height="72dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="8dp"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:background="@drawable/bg_quick_action"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:src="@drawable/ic_settings"
+                        android:contentDescription="Settings"
+                        app:tint="#3949AB" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Settings"
+                        android:textColor="#3949AB"
+                        android:textSize="11sp"
+                        android:fontFamily="sans-serif" />
+                </LinearLayout>
+
+                <!-- Logs -->
+                <LinearLayout
+                    android:id="@+id/btnLogs"
+                    android:layout_width="0dp"
+                    android:layout_height="72dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="8dp"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:background="@drawable/bg_quick_action"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:src="@drawable/ic_history"
+                        android:contentDescription="Detection logs and history"
+                        app:tint="#3949AB" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Logs"
+                        android:textColor="#3949AB"
+                        android:textSize="11sp"
+                        android:fontFamily="sans-serif" />
+                </LinearLayout>
+
+                <!-- Alerts -->
+                <LinearLayout
+                    android:id="@+id/btnAlerts"
+                    android:layout_width="0dp"
+                    android:layout_height="72dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:background="@drawable/bg_quick_action"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:src="@drawable/ic_notifications"
+                        android:contentDescription="Alert and notification settings"
+                        app:tint="#3949AB" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Alerts"
+                        android:textColor="#3949AB"
+                        android:textSize="11sp"
+                        android:fontFamily="sans-serif" />
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

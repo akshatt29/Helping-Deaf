@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "702749792085",
+    "project_id": "helpingdeaf-3becc",
+    "storage_bucket": "helpingdeaf-3becc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:702749792085:android:f8368d61a3c76525c081dc",
+        "android_client_info": {
+          "package_name": "com.example.helpingdeaf"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDeJZLlzNiPSOUTYRADEmN4pe-ccR6_8a8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

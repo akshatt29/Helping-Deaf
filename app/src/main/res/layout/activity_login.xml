@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F0F2FF">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:overScrollMode="never"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:minHeight="@dimen/screen_min_height">
+
+            <!-- ══════════════════════════════════════════ -->
+            <!--   HEADER — Gradient with logo              -->
+            <!-- ══════════════════════════════════════════ -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="260dp">
+
+                <!-- Gradient background -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:background="@drawable/bg_header_gradient"
+                    android:paddingBottom="40dp">
+
+                    <!-- Glass container for logo -->
+                    <FrameLayout
+                        android:layout_width="90dp"
+                        android:layout_height="90dp"
+                        android:layout_marginBottom="14dp"
+                        android:background="@drawable/bg_logo_gradient">
+
+                        <ImageView
+                            android:id="@+id/ivLogo"
+                            android:layout_width="200dp"
+                            android:layout_height="80dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/logo"
+                            android:scaleType="fitCenter"
+                            android:contentDescription="Helping Deaf logo" />
+                    </FrameLayout>
+
+                    <!-- App name -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/capriola"
+                        android:letterSpacing="0.12"
+                        android:text="HELPING DEAF"
+                        android:textColor="@android:color/white"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+
+                    <!-- Tagline -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/capriola"
+                        android:letterSpacing="0.08"
+                        android:text="TURNING SPEECH INTO UNDERSTANDING"
+                        android:textColor="#B3C5FF"
+                        android:textSize="11sp" />
+
+                </LinearLayout>
+
+                <!-- Decorative circle top-right -->
+                <View
+                    android:layout_width="150dp"
+                    android:layout_height="150dp"
+                    android:layout_gravity="end|top"
+                    android:layout_marginEnd="-35dp"
+                    android:layout_marginTop="-20dp"
+                    android:alpha="0.10"
+                    android:background="@drawable/bg_circle_overlay" />
+
+                <!-- Decorative circle bottom-left -->
+                <View
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    android:layout_gravity="start|bottom"
+                    android:layout_marginStart="-20dp"
+                    android:layout_marginBottom="20dp"
+                    android:alpha="0.08"
+                    android:background="@drawable/bg_circle_overlay" />
+
+            </FrameLayout>
+
+            <!-- ══════════════════════════════════════════ -->
+            <!--   FLOATING AUTH CARD                       -->
+            <!-- ══════════════════════════════════════════ -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardLogin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginTop="-36dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="28dp"
+                app:cardElevation="12dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+
+                    <!-- Welcome heading -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Welcome Back 👋"
+                        android:textColor="#1A237E"
+                        android:textSize="24sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="4dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Login to continue"
+                        android:textColor="#7986CB"
+                        android:textSize="14sp"
+                        android:fontFamily="sans-serif"
+                        android:layout_marginBottom="24dp" />
+
+                    <!-- ── EMAIL FIELD ── -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:background="@drawable/bg_input_field"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp"
+                        android:layout_marginBottom="14dp">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_marginEnd="10dp"
+                            android:src="@drawable/ic_email"
+                            android:contentDescription="Email icon" />
+
+                        <EditText
+                            android:id="@+id/etEmail"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@null"
+                            android:hint="you@example.com"
+                            android:textColorHint="#BDBDBD"
+                            android:textColor="#212121"
+                            android:inputType="textEmailAddress"
+                            android:textSize="15sp"
+                            android:fontFamily="sans-serif"
+                            android:singleLine="true" />
+                    </LinearLayout>
+
+                    <!-- ── PASSWORD FIELD ── -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:background="@drawable/bg_input_field"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp"
+                        android:layout_marginBottom="8dp">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_marginEnd="10dp"
+                            android:src="@drawable/ic_lock"
+                            android:contentDescription="Password icon" />
+
+                        <EditText
+                            android:id="@+id/etPassword"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@null"
+                            android:hint="Enter your password"
+                            android:textColorHint="#BDBDBD"
+                            android:textColor="#212121"
+                            android:inputType="textPassword"
+                            android:textSize="15sp"
+                            android:fontFamily="sans-serif"
+                            android:singleLine="true" />
+
+                        <ImageView
+                            android:id="@+id/btnTogglePassword"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:padding="9dp"
+                            android:src="@drawable/ic_eye"
+                            android:contentDescription="Toggle password visibility"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:background="?attr/selectableItemBackgroundBorderless" />
+                    </LinearLayout>
+
+                    <!-- Forgot password -->
+                    <TextView
+                        android:id="@+id/tvForgotPassword"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end"
+                        android:text="Forgot password?"
+                        android:textColor="#3949AB"
+                        android:textSize="13sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:layout_marginBottom="24dp"
+                        android:clickable="true"
+                        android:focusable="true" />
+
+                    <!-- Login button -->
+                    <Button
+                        android:id="@+id/btnLogin"
+                        android:layout_width="180dp"
+                        android:layout_height="56dp"
+                        android:layout_marginBottom="22dp"
+                        android:background="@drawable/bg_login_button"
+                        android:elevation="6dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:layout_gravity="center"
+                        android:letterSpacing="0.04"
+                        android:stateListAnimator="@null"
+                        android:text="Login"
+                        android:textColor="@android:color/white"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <!--                    &lt;!&ndash; Divider: OR CONTINUE WITH &ndash;&gt;-->
+                    <!--                    <RelativeLayout-->
+                    <!--                        android:layout_width="match_parent"-->
+                    <!--                        android:layout_height="wrap_content"-->
+                    <!--                        android:layout_marginBottom="18dp"-->
+                    <!--                        android:gravity="center_vertical">-->
+
+                    <!--                        <View-->
+                    <!--                            android:id="@+id/dividerLeft"-->
+                    <!--                            android:layout_width="0dp"-->
+                    <!--                            android:layout_height="1dp"-->
+                    <!--                            android:layout_alignParentStart="true"-->
+                    <!--                            android:layout_toStartOf="@+id/tvOr"-->
+                    <!--                            android:layout_centerVertical="true"-->
+                    <!--                            android:layout_marginEnd="12dp"-->
+                    <!--                            android:background="#E8EAF6" />-->
+
+                    <!--                        <TextView-->
+                    <!--                            android:id="@+id/tvOr"-->
+                    <!--                            android:layout_width="wrap_content"-->
+                    <!--                            android:layout_height="wrap_content"-->
+                    <!--                            android:layout_centerInParent="true"-->
+                    <!--                            android:text="OR CONTINUE WITH"-->
+                    <!--                            android:textColor="#9FA8DA"-->
+                    <!--                            android:textSize="11sp"-->
+                    <!--                            android:fontFamily="sans-serif-medium"-->
+                    <!--                            android:letterSpacing="0.06" />-->
+
+                    <!--                        <View-->
+                    <!--                            android:layout_width="0dp"-->
+                    <!--                            android:layout_height="1dp"-->
+                    <!--                            android:layout_alignParentEnd="true"-->
+                    <!--                            android:layout_toEndOf="@+id/tvOr"-->
+                    <!--                            android:layout_centerVertical="true"-->
+                    <!--                            android:layout_marginStart="12dp"-->
+                    <!--                            android:background="#E8EAF6" />-->
+                    <!--                    </RelativeLayout>-->
+
+                    <!--                    &lt;!&ndash; Social buttons: Google + Phone &ndash;&gt;-->
+                    <!--                    <LinearLayout-->
+                    <!--                        android:layout_width="match_parent"-->
+                    <!--                        android:layout_height="wrap_content"-->
+                    <!--                        android:orientation="horizontal">-->
+
+                    <!--                        &lt;!&ndash; Google &ndash;&gt;-->
+                    <!--                        <LinearLayout-->
+                    <!--                            android:id="@+id/btnGoogle"-->
+                    <!--                            android:layout_width="0dp"-->
+                    <!--                            android:layout_height="52dp"-->
+                    <!--                            android:layout_weight="1"-->
+                    <!--                            android:layout_marginEnd="8dp"-->
+                    <!--                            android:orientation="horizontal"-->
+                    <!--                            android:gravity="center"-->
+                    <!--                            android:background="@drawable/bg_social_button"-->
+                    <!--                            android:clickable="true"-->
+                    <!--                            android:focusable="true">-->
+
+                    <!--                            <ImageView-->
+                    <!--                                android:layout_width="22dp"-->
+                    <!--                                android:layout_height="22dp"-->
+                    <!--                                android:layout_marginEnd="8dp"-->
+                    <!--                                android:src="@drawable/ic_google"-->
+                    <!--                                android:contentDescription="Google icon" />-->
+
+                    <!--                            <TextView-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:text="Google"-->
+                    <!--                                android:textColor="#3C4043"-->
+                    <!--                                android:textSize="14sp"-->
+                    <!--                                android:fontFamily="sans-serif-medium" />-->
+                    <!--                        </LinearLayout>-->
+
+                    <!--                        &lt;!&ndash; Phone &ndash;&gt;-->
+                    <!--                        <LinearLayout-->
+                    <!--                            android:id="@+id/btnPhone"-->
+                    <!--                            android:layout_width="0dp"-->
+                    <!--                            android:layout_height="52dp"-->
+                    <!--                            android:layout_weight="1"-->
+                    <!--                            android:layout_marginStart="8dp"-->
+                    <!--                            android:orientation="horizontal"-->
+                    <!--                            android:gravity="center"-->
+                    <!--                            android:background="@drawable/bg_social_button"-->
+                    <!--                            android:clickable="true"-->
+                    <!--                            android:focusable="true">-->
+
+                    <!--                            <ImageView-->
+                    <!--                                android:layout_width="22dp"-->
+                    <!--                                android:layout_height="22dp"-->
+                    <!--                                android:layout_marginEnd="8dp"-->
+                    <!--                                android:src="@drawable/ic_phone"-->
+                    <!--                                android:contentDescription="Phone icon"-->
+                    <!--                                app:tint="#3949AB" />-->
+
+                    <!--                            <TextView-->
+                    <!--                                android:layout_width="wrap_content"-->
+                    <!--                                android:layout_height="wrap_content"-->
+                    <!--                                android:text="Phone"-->
+                    <!--                                android:textColor="#3C4043"-->
+                    <!--                                android:textSize="14sp"-->
+                    <!--                                android:fontFamily="sans-serif-medium" />-->
+                    <!--                        </LinearLayout>-->
+                    <!--                    </LinearLayout>-->
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Sign up link -->
+            <TextView
+                android:id="@+id/tvSignup"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="32dp"
+                android:text="Don&#8217;t have an account? Sign up"
+                android:textSize="14sp"
+                android:textColor="#546E7A"
+                android:fontFamily="sans-serif"
+                android:clickable="true"
+                android:focusable="true" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
